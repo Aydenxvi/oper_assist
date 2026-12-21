@@ -2,11 +2,13 @@
 
 [![Tests](https://github.com/Aydenxvi/oper_assist/actions/workflows/tests.yml/badge.svg)](https://github.com/Aydenxvi/oper_assist/actions/workflows/tests.yml)
 
-**A multilingual support queue with a C17 matching engine, a portable Python implementation and a SQLite-backed local app.** Operators handle tickets in English, Kyrgyz, Russian, Turkish and Kazakh.
+Two customers are waiting. One speaks English, the other Kyrgyz. Aida can help either of them, but Deniz speaks English and Turkish. If the first ticket goes to Aida, the second customer has to wait.
 
-![English ticket 1047 goes to Deniz, leaving Aida available for Kyrgyz ticket 1048](docs/routing.svg)
+![Deniz takes the English ticket and Aida takes the Kyrgyz ticket](docs/routing.svg)
 
-A first-available dispatcher might assign the English ticket to Aida. The Kyrgyz customer would then wait even though Deniz still has space. Oper Assist can move a *proposed* assignment to make room for both. Tickets already assigned to an agent stay with them.
+Oper Assist tries different assignments before anyone picks up a ticket. Once an operator starts work, the ticket stays with them.
+
+The app runs locally with Python and SQLite. The same matching algorithm is implemented in Python and C17 for the five languages I speak — Kyrgyz, Russian, Turkish, Kazakh and English.
 
 ## Try the example
 
@@ -26,7 +28,7 @@ The app runs at [127.0.0.1:8765](http://127.0.0.1:8765/). The default database i
 3. Find #1048, enter a resolution note and resolve it. A free slot becomes available for a new Kyrgyz ticket.
 4. For a concurrency demo, open a second tab and change an agent's availability while the first tab is reviewing a plan. The stale confirmation gets HTTP 409 and the queue refreshes.
 
-## Engineering decisions
+## How it works
 
 | Component | Responsibility |
 | --- | --- |
@@ -35,15 +37,15 @@ The app runs at [127.0.0.1:8765](http://127.0.0.1:8765/). The default database i
 | [Storage](oper/store.py) and [schema](oper/schema.sql) | Order requests, validate actions, preserve ticket history and commit each dispatch in one transaction. |
 | [Local API](run.py) and [inbox](web/app.js) | Search, filter, preview, create and resolve tickets. No frontend build step. |
 
-### Why the matching works
+### Matching tickets to free slots
 
 Tickets are ordered by urgency, then creation time, then ID. Each free slot is a vertex. A ticket connects to a slot when the agent speaks its requested language. Paused agents contribute no slots. When several choices work, the search checks lower projected utilization first, breaking ties by agent ID.
 
-For each new ticket, the search first tries a free compatible slot. If necessary, it follows tentative matches until it finds a free slot. It only changes earlier matches when the whole path succeeds. Each successful search adds exactly one match without dropping an earlier ticket. If no path exists, the matching for that prefix is already maximum. This yields maximum coverage with priority preserved. Load balancing serves only as a tie-breaker.
+The search tries a free slot first. If all matching slots are taken, it follows tentative assignments until it finds space. It only moves tickets if the whole path succeeds. This gives a maximum matching without displacing a higher-priority ticket.
 
-With `T` tickets and `S` free slots the dense search takes at most `O(T × S²)` time. Each root visits at most `S` occupied slots, scanning at most `S` candidates at each step. The C search uses `O(S)` working space in addition to the output array.
+With `T` tickets and `S` slots, the dense case takes `O(T × S²)` time. Each search visits at most `S` occupied slots and scans up to `S` candidates per visit. The C implementation needs `O(S)` extra space.
 
-### Why two dispatchers cannot apply the same plan
+### Two open tabs
 
 The board includes a revision number. A write obtains a SQLite `BEGIN IMMEDIATE` lock, checks the revision and recomputes the plan on the server. A successful write increments the revision. A stale write fails with HTTP 409. An exception rolls back the whole batch. The database also enforces agent-language compatibility with a composite foreign key.
 
@@ -69,4 +71,4 @@ On startup, `auto` loads the locally built library if present. Use `--engine pyt
 
 ## Scope
 
-This is a local portfolio demo with synthetic data. Language is selected explicitly. There is no translation service, authentication, external messaging or production deployment. Use fictional tickets. The app reads the full demo queue into memory and is designed for a small team.
+Use fictional tickets. The app loads the full queue into memory and has no user accounts or external messaging. The customer chooses a language manually.

@@ -9,13 +9,11 @@ struct graph {
     uint8_t visited[OPER_MAX_SLOTS];
 };
 
-/* A slot is visited at most once per root, bounding recursion by slots + 1.
- * Write only when the rest of the path has succeeded. An unsuccessful
- * attempt leaves every earlier ticket in place. */
+/* Update owners on the way back so a failed search leaves the queue intact. */
+
 static int augment(struct graph *g, int ticket) {
     const uint8_t need = g->request[ticket];
 
-    /* Prefer a free slot to moving an earlier tentative assignment. */
     for (int s = 0; s < g->slots; ++s) {
         if (g->owner[s] == -1 && (g->skill[s] & need)) {
             g->owner[s] = ticket;

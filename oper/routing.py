@@ -83,7 +83,6 @@ def plan(agents, tickets, match):
         available.update(agent["languages"])
         mask = sum(LANGUAGES[code] for code in agent["languages"])
         for seat in range(agent["load"], agent["capacity"]):
-            # Prefer lower projected utilization, then a stable ID.
             slots.append((Fraction(seat + 1, agent["capacity"]), agent["id"], mask))
     slots.sort()
     queue = [t for t in tickets if t["status"] == "waiting"]
