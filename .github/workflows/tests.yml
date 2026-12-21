@@ -42,5 +42,18 @@ jobs:
         run: |
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps --only-shell chromium
+      - name: Verify that the offline preview matches current fixtures
+        run: python -m tools.export_preview --check
       - name: Exercise mobile and desktop workflows
         run: python -m tests.browser_smoke
+
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test the portable Windows path
+        run: python -m unittest discover -s tests -v

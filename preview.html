@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oper Assist · Routing playground</title>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.5 Inter, "Segoe UI", system-ui, sans-serif;color:#143b34;background:#f4f7f5;margin:0}
+main{width:min(94%,1040px);margin:34px auto}
+header,footer,.row,label,.section{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:26px;font-weight:700;font-size:20px;letter-spacing:-.7px}
+header span{font-size:12px;padding:5px 11px;border:1px solid #cedad4;color:#48635d;border-radius:7px;letter-spacing:0;font-weight:500}
+header b:before{content:"◉";color:#0c8369;margin-right:9px}
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;padding:32px 37px;background:#113f38;color:white;border-radius:20px;margin-bottom:22px}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;margin:0 0 10px;line-height:1.16}
+p{margin:0;color:#bcd8d1;max-width:570px}
+#metric{padding:0 18px;align-self:center;text-align:center;min-width:162px}
+#metric strong{display:block;font-size:48px;line-height:1.1;color:#b9f4b0;letter-spacing:-2px}
+#metric small{color:#dcebe6}
+.layout{display:grid;grid-template-columns:1fr 2fr;gap:20px;align-items:start}
+section{padding:20px 23px;background:white;border-radius:16px;border:1px solid #dfe7e2}
+h2{font-size:17px;letter-spacing:-.4px;margin:0}
+.section{padding-bottom:13px}
+.row,label{border-top:1px solid #e9efeb;min-height:68px;padding:10px 0;font-size:14px}
+.row div:nth-child(2),label span{flex:1;min-width:0}
+small{display:block;color:#5e736c;font-size:12px}
+label{cursor:pointer}
+input{accent-color:#0a745f;width:21px;height:21px;margin:0;cursor:pointer}
+label:has(input:not(:checked)){color:#697b77}
+.lang{width:35px;text-align:center;color:#236c5c;background:#e9f5f0;font-size:12px;font-weight:700;padding:5px 0;border-radius:6px}
+.outcome{font-weight:600;font-size:13px;min-width:106px;text-align:right;color:#096653}
+.wait{color:#93570a}
+button{background:#fff;border:1px solid #d5e2dc;color:#185748;font:inherit;font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer}
+button:hover{background:#f2f9f4}
+.note{padding:16px 17px;background:#e5f3eb;border-radius:10px;font-size:13px;margin-top:12px}
+footer{margin-top:21px;color:#586f67;font-size:13px;align-items:start}
+a{color:#0a6654;font-weight:600;white-space:nowrap}
+@media(max-width:760px){main{margin-block:18px}header{padding-bottom:18px}.layout,.hero{grid-template-columns:1fr;gap:12px}.hero{padding:22px;margin-bottom:12px}#metric{text-align:left;padding:0}#metric strong{font-size:32px}section{padding:16px}.row{gap:8px;font-size:13px}.outcome{min-width:0;width:26%;overflow-wrap:anywhere}label{min-height:54px;padding:7px 0}footer{flex-wrap:wrap}}
+</style>
+<main>
+  <header><b>Oper Assist</b><span>Offline preview</span></header>
+  <div class="hero">
+    <div><h1>Who gets the next ticket?</h1>
+    <p>Change the team on shift to see which requests can be assigned. A match needs both a shared language and an available slot.</p></div>
+    <div id="metric" aria-live="polite"><strong id="score"></strong><small>tickets matched</small></div>
+  </div>
+  <div class="layout">
+    <section>
+      <div class="section"><h2>On shift</h2><button id="reset">Reset</button></div>
+      <div id="roster"></div>
+      <div class="note">Try adding <b>Kamila</b>. Her two free slots cover the last Kyrgyz and Russian tickets. Then take Aida off shift and check which ticket has to wait.</div>
+    </section>
+    <section>
+      <div class="section"><h2>Routing plan</h2><small>Priority, then age</small></div>
+      <div id="plan"></div>
+    </section>
+  </div>
+  <footer>
+    <span>All 32 schedules were computed from the same seven fictional tickets. The full app also accepts new tickets and saves decisions in SQLite.</span>
+    <a href="https://github.com/Aydenxvi/oper_assist">View source ↗</a>
+  </footer>
+</main>
+<script id="sample" type="application/json">{"team":[{"id":1,"name":"Aida Tokto","capacity":2,"online":true,"load":1,"languages":["en","ky"]},{"id":2,"name":"Deniz Kaya","capacity":2,"online":true,"load":1,"languages":["en","tr"]},{"id":3,"name":"Timur Ali","capacity":3,"online":true,"load":1,"languages":["kk","ru"]},{"id":4,"name":"Selin Aras","capacity":2,"online":true,"load":1,"languages":["tr"]},{"id":5,"name":"Kamila Bek","capacity":2,"online":false,"load":0,"languages":["ky","ru"]}],"queue":[{"id":1047,"subject":"Team locked out of workspace","language":"en","priority":"urgent"},{"id":1048,"subject":"Invite link expired","language":"ky","priority":"urgent"},{"id":1049,"subject":"Missing project files","language":"tr","priority":"normal"},{"id":1050,"subject":"Unable to export a report","language":"kk","priority":"normal"},{"id":1051,"subject":"Calendar sync delayed","language":"ru","priority":"normal"},{"id":1052,"subject":"Change interface language","language":"ky","priority":"normal"},{"id":1053,"subject":"Custom dashboard colors","language":"ru","priority":"low"}],"cases":{"00000":["no_coverage","no_coverage","no_coverage","no_coverage","no_coverage","no_coverage","no_coverage"],"00001":["no_coverage",5,"no_coverage","no_coverage",5,"at_capacity","at_capacity"],"00010":["no_coverage","no_coverage",4,"no_coverage","no_coverage","no_coverage","no_coverage"],"00011":["no_coverage",5,4,"no_coverage",5,"at_capacity","at_capacity"],"00100":["no_coverage","no_coverage","no_coverage",3,3,"no_coverage","at_capacity"],"00101":["no_coverage",5,"no_coverage",3,3,5,"at_capacity"],"00110":["no_coverage","no_coverage",4,3,3,"no_coverage","at_capacity"],"00111":["no_coverage",5,4,3,3,5,"at_capacity"],"01000":[2,"no_coverage","at_capacity","no_coverage","no_coverage","no_coverage","no_coverage"],"01001":[2,5,"at_capacity","no_coverage",5,"at_capacity","at_capacity"],"01010":[2,"no_coverage",4,"no_coverage","no_coverage","no_coverage","no_coverage"],"01011":[2,5,4,"no_coverage",5,"at_capacity","at_capacity"],"01100":[2,"no_coverage","at_capacity",3,3,"no_coverage","at_capacity"],"01101":[2,5,"at_capacity",3,3,5,"at_capacity"],"01110":[2,"no_coverage",4,3,3,"no_coverage","at_capacity"],"01111":[2,5,4,3,3,5,"at_capacity"],"10000":[1,"at_capacity","no_coverage","no_coverage","no_coverage","at_capacity","no_coverage"],"10001":[1,5,"no_coverage","no_coverage",5,"at_capacity","at_capacity"],"10010":[1,"at_capacity",4,"no_coverage","no_coverage","at_capacity","no_coverage"],"10011":[1,5,4,"no_coverage",5,"at_capacity","at_capacity"],"10100":[1,"at_capacity","no_coverage",3,3,"at_capacity","at_capacity"],"10101":[1,5,"no_coverage",3,3,5,"at_capacity"],"10110":[1,"at_capacity",4,3,3,"at_capacity","at_capacity"],"10111":[1,5,4,3,3,5,"at_capacity"],"11000":[2,1,"at_capacity","no_coverage","no_coverage","at_capacity","no_coverage"],"11001":[1,5,2,"no_coverage",5,"at_capacity","at_capacity"],"11010":[2,1,4,"no_coverage","no_coverage","at_capacity","no_coverage"],"11011":[2,1,4,"no_coverage",5,5,"at_capacity"],"11100":[2,1,"at_capacity",3,3,"at_capacity","at_capacity"],"11101":[1,5,2,3,3,5,"at_capacity"],"11110":[2,1,4,3,3,"at_capacity","at_capacity"],"11111":[2,1,4,3,3,5,5]}}</script>
+<script>
+const {team, queue, cases} = JSON.parse(document.getElementById("sample").textContent);
+const roster = document.getElementById("roster");
+const plan = document.getElementById("plan");
+const reasons = {no_coverage: "No speaker", at_capacity: "At capacity"};
+function element(parent, tag, text, className = "") {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+const switches = team.map(agent => {
+  const label = element(roster, "label", "");
+  const input = element(label, "input", "");
+  input.type = "checkbox";
+  const description = element(label, "span", agent.name);
+  element(description, "small", agent.languages.join(" · ").toUpperCase());
+  element(label, "small", `${agent.capacity - agent.load} free`);
+  return input;
+});
+function render() {
+  const key = switches.map(input => Number(input.checked)).join("");
+  const matches = cases[key];
+  const count = matches.filter(Number.isInteger).length;
+  document.getElementById("score").textContent = `${count} / ${queue.length}`;
+  plan.replaceChildren();
+  queue.forEach((ticket, i) => {
+    const row = element(plan, "div", "", "row");
+    element(row, "span", ticket.language.toUpperCase(), "lang");
+    const subject = element(row, "div", ticket.subject);
+    element(subject, "small", `#${ticket.id} · ${ticket.priority}`);
+    const agent = team.find(a => a.id === matches[i]);
+    element(row, "div", agent ? agent.name : reasons[matches[i]], agent ? "outcome" : "outcome wait");
+  });
+}
+function reset() {
+  switches.forEach((box, i) => { box.checked = team[i].online; });
+  render();
+}
+roster.onchange = render;
+document.getElementById("reset").onclick = reset;
+reset();
+</script>
+</html>

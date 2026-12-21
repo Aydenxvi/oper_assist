@@ -62,9 +62,25 @@ def scenario(browser, width):
             thread.join()
 
 
+def offline_preview(browser):
+    page = browser.new_page(viewport={"width": 393, "height": 850})
+    page.goto((Path(__file__).resolve().parents[1] / "preview.html").as_uri())
+    expect(page.locator("#score")).to_have_text("5 / 7")
+    page.get_by_role("checkbox", name="Kamila Bek").check()
+    expect(page.locator("#score")).to_have_text("7 / 7")
+    page.get_by_role("checkbox", name="Aida Tokto").uncheck()
+    expect(page.locator("#score")).to_have_text("6 / 7")
+    page.locator("#reset").click()
+    expect(page.locator("#score")).to_have_text("5 / 7")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+    print("Offline preview passed")
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         chromium = playwright.chromium.launch()
         for size in (1440, 393):
             scenario(chromium, size)
+        offline_preview(chromium)
         chromium.close()
