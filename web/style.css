@@ -1,0 +1,220 @@
+:root {
+  --ink: #152b2a;
+  --muted: #607370;
+  --green: #0a6856;
+  --line: #dfe6e4;
+  --paper: #f6f8f7;
+  font: 15px/1.45 Inter, "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {box-sizing: border-box}
+body,h1,h2,h3,p {margin: 0}
+button,input,select,textarea {font: inherit; color: inherit}
+button,select {cursor: pointer}
+button {border: 0; background: none; padding: 0; font-weight: 550}
+button:disabled {cursor: default; opacity: .55}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #46a48b; outline-offset: 2px;
+}
+button:not(:disabled):active {transform: translateY(1px)}
+[hidden] {display: none !important}
+svg {width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8}
+.sprites {display: none}
+.frame {width: min(1210px, 92%); margin: auto}
+header {background: white; border-bottom: 1px solid var(--line)}
+.top,.brand,.local,.bare,.heading,.actions,.primary,.secondary,.filter,.teamTitle,.agent,.routeTitle,#review,
+.modalHead,.planRow,.detailTop,.pagination,footer,.meta,.planName,.detailStatus {display: flex; align-items: center}
+.top {height: 72px; gap: 22px}
+.brand {font-size: 21px; letter-spacing: -.85px; font-weight: 700; gap: 10px}
+.local {color: var(--muted); font-size: 13px; gap: 8px; border-left: 1px solid var(--line); padding-left: 21px}
+i {display: inline-block; background: #1e9e74; height: 7px; width: 7px; border-radius: 50%}
+.bare {font-size: 14px; gap: 7px; color: #415957}
+.bare:hover {color: var(--green)}
+#help {margin-left: auto}
+.heading {margin: 38px 0 26px; justify-content: space-between; gap: 12px}
+h1 {font-size: clamp(30px, 3vw, 38px); letter-spacing: -1.45px; line-height: 1.18; font-weight: 650}
+.heading p {color: var(--muted); margin-top: 7px; font-size: 14px}
+.actions {gap: 10px; justify-content: flex-end}
+.primary,.secondary,#review,.square {
+  min-height: 43px; padding: 0 17px; border-radius: 10px; font-size: 14px; gap: 8px;
+  justify-content: center; transition: background .15s;
+}
+.secondary {background: white; border: 1px solid #d5dfdc}
+.square {padding: 0; width: 43px}
+.primary {background: var(--green); color: white}
+.primary:hover:not(:disabled) {background: #074d41}
+.secondary:hover:not(:disabled),.bare.square:hover {background: #eef4f1}
+.workspace {display: grid; grid-template-columns: minmax(0, 1fr) 326px; gap: 24px; align-items: start}
+aside {display: grid; gap: 18px}
+.card,.routing {border-radius: 16px; border: 1px solid var(--line); background: white; box-shadow: 0 2px 5px #132f2303}
+.queue {overflow: hidden; min-width: 0}
+#tabs {display: flex; gap: 28px; padding: 0 23px; border-bottom: 1px solid var(--line)}
+.tab {display: flex; align-items: center; gap: 7px; height: 61px; font-size: 14px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px}
+.tab strong {font-size: 12px; background: #f0f3f2; padding: 1px 6px; border-radius: 6px}
+.tab[aria-pressed=true] {color: var(--green); border-color: currentColor}
+.tab[aria-pressed=true] strong {background: #dcf3eb}
+.filters {display: flex; gap: 12px; padding: 17px 22px}
+.filter {position: relative; flex: 1; color: var(--muted); min-width: 0; font-size: 13px}
+.filter svg,.filter kbd {position: absolute; left: 12px; pointer-events: none}
+.filter svg:last-child,kbd {margin-left: auto; right: 10px; left: auto}
+.filter kbd {left: auto; font: 12px/18px ui-monospace, monospace; padding: 0 6px; border-radius: 4px; border: 1px solid var(--line)}
+input,select,textarea {background: white; border: 1px solid #d9e1df; width: 100%; padding: 10px 12px; border-radius: 9px; min-width: 0; color: var(--ink); font-weight: 400}
+.filter input,.filter select {height: 40px; padding: 0 38px}
+.select {flex: none}
+.filter select {appearance: none; width: 172px; padding-right: 27px}
+input::placeholder,textarea::placeholder {color: #788785}
+.columns,.ticket {display: grid; grid-template-columns: minmax(0,1fr) 17% 15% 15%; gap: 8px; align-items: center; padding: 0 23px}
+.columns {background: #f7f9f8; height: 37px; font-size: 11px; text-transform: uppercase; letter-spacing: .65px; color: var(--muted); font-weight: 600; border-block: 1px solid #e8edeb}
+.ticket {width: 100%; text-align: left; min-height: 79px; font-size: 13px; font-weight: 450}
+.ticket:focus-visible {outline-offset: -4px}
+.ticket:hover {background: #f5faf8}
+.ticket+.ticket {border-top: 1px solid #eaf0ed}
+.subject,.meta,.planName > div {min-width: 0}
+.subject b,.planName strong,.agent b {display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: -.22px}
+.meta {font-size: 12px; color: var(--muted); gap: 7px; margin-top: 5px}
+.meta span {overflow: hidden; white-space: nowrap; text-overflow: ellipsis}
+.meta span:last-child,.meta span:first-child {flex-shrink: 0}
+.meta span+span:before {content: "·"; margin-right: 7px}
+.lang,.priority,.status {display: inline-flex; align-items: center; gap: 7px; width: max-content; font-size: 12px; font-weight: 500}
+.code {font-size: 10px; font-weight: 700; letter-spacing: .3px; background: #edf1f6; color: #4b617d; min-width: 28px; padding: 3px; text-align: center; border-radius: 6px}
+.code.ky {color: #7e4a88; background: #f6edf8}
+.code.kk {color: #006775; background: #def4f9}
+.code.ru {color: #514d9c; background: #eeecfb}
+.code.tr {color: #8e4d38; background: #fbeeea}
+.priority {color: #566863}
+.priority svg {width: 14px; height: 14px}
+.urgent {color: #b04130}
+.status {border-radius: 6px; padding: 4px 9px; font-weight: 550; gap: 6px; font-size: 12px}
+.status i {background: currentColor; width: 6px; height: 6px}
+.waiting {background: #fff4dc; color: #8b5909}
+.assigned {background: #e6f1fd; color: #295c91}
+.resolved {background: #def5eb; color: #16634d}
+.pagination {padding: 15px 22px; font-size: 13px; border-top: 1px solid var(--line); color: var(--muted); gap: 18px}
+.pagination span {margin-right: auto}
+.empty {text-align: center; padding: 65px 12px; color: var(--muted)}
+.empty button {color: var(--green); display: block; margin: 12px auto 0}
+.routing {position: relative; background: #113f38; color: white; padding: 22px; border: none; overflow: hidden}
+.routes {color: #5d9284; position: absolute; width: 130px; height: 94px; right: 18px; top: 29px; stroke: none}
+.routeTitle {gap: 9px; font-size: 14px; font-weight: 550}
+.routeTitle svg {color: #b9f4b0}
+#matchCount {font-size: 45px; font-weight: 600; letter-spacing: -1.6px; line-height: 1.15; margin: 23px 0 4px}
+#matchCount small {font-size: 24px; color: #b2cec3; font-weight: 450; letter-spacing: -.45px}
+#matchLabel {color: #d6e7e1; font-size: 13px}
+#review {display: flex; margin-top: 22px; background: #b9f4b0; width: 100%; justify-content: space-between; color: #103b33; padding: 0 15px}
+#review:hover:not(:disabled) {background: #d1fac8}
+.team {padding: 20px 21px}
+h2 {font-size: 17px; font-weight: 650; letter-spacing: -.45px}
+.teamTitle {justify-content: space-between; margin-bottom: 10px}
+#online,.team p,.agent small,footer {font-size: 12px; color: var(--muted)}
+.agent {gap: 11px; padding: 12px 0}
+.agent b {font-size: 13px}
+.agent small {display: block; margin-top: 3px; font-size: 11px; letter-spacing: .3px}
+.avatar {display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: #f8e7d2; color: #804924; font-weight: 600; font-size: 12px; flex: none}
+.av2 {color: #24588c; background: #e1eefa}
+.av3 {color: #14654e; background: #d8f3e8}
+.av4 {color: #58449b; background: #eae4fb}
+.av5 {color: #953f5d; background: #fbe7ef}
+.off .avatar {color: var(--muted); background: #edf1ee}
+.load {margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums}
+.switch {display: grid; align-items: center; width: 33px; height: 32px}
+.switch:before {content:""; grid-area: 1/1; border-radius: 18px; background: #c2cecb; height: 20px}
+.switch:after {content:""; grid-area: 1/1; border-radius: 50%; background: white; width: 14px; height: 14px; margin-left: 3px; box-shadow: 0 1px 2px #113f3826; transition: transform .16s}
+.switch[aria-checked=true]:before {background: #147b64}
+.switch[aria-checked=true]:after {transform: translateX(13px)}
+.team p {padding-top: 14px; margin-top: 5px; border-top: 1px solid #e5ebe8; line-height: 1.6}
+footer {justify-content: space-between; padding: 22px 0 32px}
+dialog {border: 0; width: min(540px, 94%); padding: 24px; max-height: 90dvh; border-radius: 18px; color: var(--ink); box-shadow: 0 25px 90px #09271d29}
+dialog::backdrop {background: #0b28285c; backdrop-filter: blur(2px)}
+.modalHead {justify-content: space-between; gap: 14px; margin-bottom: 15px}
+.modalHead .square {margin: -7px -6px -7px 0}
+.modalHead h2 {font-size: 21px}
+#content {font-size: 14px}
+form, .explain {display: grid; gap: 15px}
+form label {display: grid; gap: 6px; font-size: 13px; font-weight: 600}
+form input,form select,textarea {font-size: 15px}
+textarea {resize: vertical; min-height: 92px}
+.two {display: grid; grid-template-columns: 1fr 1fr; gap: 14px}
+dialog p {color: var(--muted); line-height: 1.6}
+dialog .actions {margin-top: 12px}
+.planRow {gap: 10px; border-bottom: 1px solid var(--line); padding: 14px 0}
+.planName {gap: 10px; min-width: 0; flex: 1}
+.planName small {display: block; font-size: 12px; color: var(--muted); margin-top: 2px}
+.planRow > svg {color: var(--muted)}
+.planRow > b,.planRow > small {width: 105px; color: var(--green); font-weight: 550; font-size: 13px}
+.planRow > small {color: #8b5909}
+#confirmPlan {width: 100%; margin-top: 20px}
+.detailTop,.detailStatus {gap: 12px; flex-wrap: wrap}
+.detailStatus {font-size: 13px; margin: 15px 0; color: var(--muted)}
+h3 {font-size: 19px; line-height: 1.3; letter-spacing: -.45px; margin: 16px 0 6px; overflow-wrap: anywhere}
+.message {padding: 16px; border-radius: 10px; background: var(--paper); margin: 18px 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink)}
+#formError,#error {padding: 12px; margin: 12px 0; border-radius: 9px; background: #fff0e7; color: #91351d; font-size: 14px}
+#toast {position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); max-width: 92%; width: max-content; font-size: 14px; padding: 13px 20px; background: #113f38; color: white; border-radius: 12px; box-shadow: 0 10px 40px #12342f20}
+@media (max-width: 1130px) {
+  .workspace {grid-template-columns: minmax(0,1fr) 295px; gap: 16px}
+  .columns,.ticket {grid-template-columns: minmax(0,1fr) 16% 15% 96px; padding-inline: 15px}
+  .lang {gap: 4px}
+  .filters,#tabs {padding-inline: 15px}
+  #tabs {gap: 18px}
+  .routes {width: 105px}
+  .team,.routing {padding: 18px}
+}
+@media (max-width: 975px) {
+  .workspace {grid-template-columns: 1fr}
+  aside {display: contents}
+  .routing {grid-row: 1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 16px}
+  .routes,.routeTitle {display: none}
+  #review {grid-area: 1/3; width: auto; margin: 0; gap: 20px}
+  #matchCount {margin: 0; font-size: 28px; letter-spacing: -.7px}
+  #matchCount small {font-size: 20px}
+  .team {grid-row: 3}
+  .lang {gap: 7px}
+  .columns,.ticket {padding-inline: 20px; grid-template-columns: minmax(0,1fr) 18% 16% 100px}
+}
+@media (max-width: 640px) {
+  .top {height: 60px}
+  .brand {font-size: 17px; gap: 6px}
+  .brand img {width: 28px; height: 28px}
+  .local,.columns,.filter kbd,.filter.select svg:first-child,.lang .fullName {display: none}
+  #help {font-size: 12px; gap: 5px}
+  .heading {margin: 24px 0 18px; flex-wrap: wrap}
+  .heading h1 {font-size: 25px; letter-spacing: -.8px}
+  .heading p {font-size: 12px}
+  .actions {gap: 6px}
+  .actions button,#review {font-size: 12px; min-height: 39px; padding: 0 10px; gap: 4px}
+  #refresh {width: 36px; padding: 0}
+  .routing {padding: 15px; grid-template-columns: 1fr auto; gap: 2px 6px}
+  #matchLabel {font-size: 11px; grid-area: 2/1}
+  #review {grid-area: 1/2/3/3; padding: 0 12px}
+  .workspace {gap: 13px}
+  #tabs {gap: 0; justify-content: space-between; padding: 0 12px}
+  .tab {font-size: 12px; gap: 3px; height: 50px}
+  .tab strong {font-size: 10px; padding: 1px 3px}
+  .filters {padding: 12px; gap: 7px}
+  .filter select {width: 123px; padding: 0 8px; font-size: 12px}
+  .filter input {padding-right: 8px}
+  .filter.select svg:last-child {right: 6px}
+  #rows {border-top: 1px solid var(--line)}
+  .ticket {min-height: 0; padding: 14px; grid-template-columns: auto 1fr auto; gap: 11px; align-items: center}
+  .ticket .subject {grid-column: 1/-1}
+  .subject b {font-size: 14px; line-height: 1.3; white-space: normal; overflow-wrap: anywhere}
+  .meta {margin-top: 4px}
+  .status {font-size: 11px; padding: 3px 8px}
+  dialog {padding: 19px}
+  .planRow {gap: 5px}
+  .planRow > b,.planRow > small {width: 82px; font-size: 12px}
+  .planName strong {font-size: 13px}
+  .planName {gap: 6px}
+}
+@media (max-width: 385px) {
+  .heading {align-items: flex-start}
+  .heading .actions {width: 100%; flex-direction: row-reverse}
+  #add {flex: 1}
+  .tab:not([aria-pressed=true]) strong {display: none}
+  .routing {display: flex; flex-wrap: wrap; gap: 10px}
+  #review {width: 100%}
+  #help {font-size: 11px}
+}
+@media (prefers-reduced-motion: reduce) {
+  * {transition: none !important}
+}

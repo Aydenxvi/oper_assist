@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Support queue · Oper Assist</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="reload" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-1.1 6M20 4v6h-6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 4-2.5M15 8.5Q16 6 19 6h2m-3-3 3 3-3 3"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+  <header>
+    <div class="frame top">
+      <div class="brand"><img src="/icon.svg" alt="" width="34" height="34">Oper Assist</div>
+      <span class="local"><i></i> Local demo</span>
+      <button class="bare" id="help"><svg><use href="#info"/></svg> How routing works</button>
+    </div>
+  </header>
+  <main class="frame">
+    <div class="heading">
+      <div>
+        <h1>Support queue</h1>
+        <p id="summary">Loading tickets…</p>
+      </div>
+      <div class="actions">
+        <button class="secondary square" id="refresh" aria-label="Refresh queue" title="Refresh queue"><svg><use href="#reload"/></svg></button>
+        <button class="primary" id="add" disabled><svg><use href="#plus"/></svg> New ticket</button>
+      </div>
+    </div>
+    <div id="error" role="alert" hidden></div>
+    <div class="workspace">
+      <section class="card queue" aria-label="Ticket inbox">
+        <div id="tabs" role="group" aria-label="Filter by status"></div>
+        <div class="filters">
+          <label class="filter"><svg><use href="#search"/></svg>
+            <input type="search" id="query" aria-label="Search tickets" placeholder="Search tickets, customers or IDs">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter select"><svg><use href="#globe"/></svg>
+            <select id="language" aria-label="Filter by language"><option value="">All languages</option></select>
+            <svg><use href="#chevron"/></svg>
+          </div>
+        </div>
+        <div class="columns" aria-hidden="true"><span>Ticket</span><span>Language</span><span>Priority</span><span>Status</span></div>
+        <div id="rows"></div>
+        <div class="pagination" id="pagination" hidden></div>
+      </section>
+      <aside>
+        <section class="routing">
+          <svg aria-hidden="true" class="routes" viewBox="0 0 155 110">
+            <g fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M20 55h35C83 55 77 16 108 16h35M20 55h123M20 55h35c28 0 22 39 53 39h35"/>
+              <circle cx="20" cy="55" r="10"/><circle cx="20" cy="55" r="3.5" fill="currentColor"/>
+              <circle cx="143" cy="16" r="5"/><circle cx="143" cy="55" r="5"/><circle cx="143" cy="94" r="5"/>
+            </g>
+            <path d="M20 55h35C83 55 77 16 108 16h35" stroke="#b9f4b0" fill="none" stroke-width="2"/>
+            <g fill="#b9f4b0"><circle cx="20" cy="55" r="4"/><circle cx="143" cy="16" r="5.5"/></g>
+          </svg>
+          <div class="routeTitle"><svg><use href="#shuffle"/></svg> Routing preview</div>
+          <div id="matchCount">–</div>
+          <p id="matchLabel">Checking capacity…</p>
+          <button id="review" disabled>Review assignments <svg><use href="#arrow"/></svg></button>
+        </section>
+        <section class="card team">
+          <div class="teamTitle"><h2>Team capacity</h2><span id="online"></span></div>
+          <div id="agents"></div>
+          <p>Pause an agent to stop new assignments. Active tickets stay with them.</p>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Oper Assist</span><span id="engine"></span></footer>
+  </main>
+  <dialog id="popup" aria-labelledby="dialogTitle">
+    <div class="modalHead"><h2 id="dialogTitle"></h2>
+      <button class="bare square" aria-label="Close" id="dismiss"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="content"></div>
+    <p id="formError" role="alert" hidden></p>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
