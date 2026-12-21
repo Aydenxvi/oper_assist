@@ -1,0 +1,31 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check portable implementation and API
+        run: python -m unittest discover -s tests -v
+      - name: Build the C engine and compare with the oracle
+        run: |
+          python tools/build_native.py
+          python -c 'from oper.routing import load_engine; load_engine("native")'
+          python -m unittest discover -s tests -v
+      - name: Check native boundaries with address and undefined behavior sanitizers
+        run: |
+          cc -std=c17 -Wall -Wextra -Werror -pedantic -fno-omit-frame-pointer -no-pie \
+            -fsanitize=address,undefined native/matcher.c tests/native_test.c -o build/native_test
+          build/native_test
